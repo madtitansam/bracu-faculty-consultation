@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Search Slots</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { --bg1:#0ea5e9; --bg2:#8b5cf6; --bg3:#f43f5e; --card:#0b0f1a; --muted:#9ca3af; --accent:#8b5cf6; }
+    *{ box-sizing:border-box; } body{ margin:0; font-family:system-ui,Segoe UI,Inter,Arial,sans-serif; color:#e5e7eb; }
+    .wrap{ min-height:100vh; background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3)); padding:32px; }
+    .container{ max-width:960px; margin:0 auto; }
+    .nav{ display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+    .brand{ font-weight:800; letter-spacing:.5px; }
+    .card{ background:rgba(11,15,26,.8); border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:20px; margin-bottom:16px; backdrop-filter:blur(8px); }
+    input, button{ width:100%; padding:12px 14px; border-radius:8px; border:1px solid rgba(255,255,255,.15); background:#0f172a; color:#e5e7eb; }
+    button{ cursor:pointer; background:var(--accent); border:none; font-weight:700; }
+    table{ width:100%; border-collapse:collapse; } th,td{ padding:10px 8px; border-bottom:1px solid rgba(255,255,255,.08); text-align:left;}
+    .muted{ color:var(--muted); font-size:14px; }
+    form.inline{ display:flex; gap:12px; }
+    .badge{ display:inline-block; padding:4px 8px; border-radius:999px; background:#1f2937; font-size:12px;}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="container">
+    <div class="nav">
+      <div class="brand">BRACU <span style="color:#f0abfc">Consultation</span></div>
+      <a href="/student/dashboard" style="color:#e5e7eb; text-decoration:none; font-weight:700">Student Dashboard</a>
+    </div>
+
+    <div class="card">
+      <h2>Search available slots</h2>
+      <form class="inline" method="get" action="/search">
+        <input name="q" placeholder="Try: Rahman, MRR, or CSE220" value="<%= q %>" />
+        <div style="flex:0 0 160px"><button type="submit">Search</button></div>
+      </form>
+      <div class="muted" style="margin-top:8px">
+        You can search by <b>faculty name</b>, <b>initials</b>, or <b>course code</b>.
+      </div>
+    </div>
+
+    <div class="card">
+      <% if (!q) { %>
+        <div class="muted">Enter a query above to see results.</div>
+      <% } else if (!results.length) { %>
+        <div>No matches for “<%= q %>”.</div>
+      <% } else { %>
+        <table>
+          <thead>
+          <tr>
+            <th>Date</th><th>Start</th><th>End</th><th>Faculty</th><th>Initials</th><th>Course</th><th>Status</th>
+          </tr>
+          </thead>
+          <tbody>
+          <% results.forEach(r => { %>
+            <tr>
+              <td><%= r.date %></td>
+              <td><%= r.startTime %></td>
+              <td><%= r.endTime %></td>
+              <td><%= r.facultyName %></td>
+              <td><%= r.initials %></td>
+              <td><%= r.course || "—" %></td>
+              <td><span class="badge"><%= r.status %></span></td>
+            </tr>
+          <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sign up</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{--bg1:#0ea5e9;--bg2:#8b5cf6;--bg3:#f43f5e;--card:#0b0f1a;--muted:#9ca3af;--accent:#8b5cf6}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,Segoe UI,Inter,Arial,sans-serif;color:#e5e7eb}
+    .wrap{min-height:100vh;background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));padding:32px}
+    .container{max-width:520px;margin:0 auto}
+    .brand{font-weight:800;letter-spacing:.5px;margin-bottom:24px}
+    .card{background:rgba(11,15,26,.85);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:20px;backdrop-filter:blur(8px)}
+    .row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 220px}
+    input,select,button{width:100%;padding:12px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:#0f172a;color:#e5e7eb}
+    button{cursor:pointer;background:var(--accent);border:none;font-weight:700} button:hover{filter:brightness(.95)}
+    .alert{padding:12px 14px;border-radius:8px;margin-bottom:12px}.error{background:#7f1d1d}.ok{background:#14532d}
+    .muted{color:#9ca3af} a{color:#f0abfc}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="container">
+    <div class="brand">BRACU <span style="color:#f0abfc">Consultation</span></div>
+
+    <div class="card">
+      <h1 style="margin:0 0 12px">Sign up</h1>
+
+      <% if (error) { %><div class="alert error"><%= error %></div><% } %>
+      <% if (msg)   { %><div class="alert ok"><%= msg %></div><% } %>
+
+      <form method="post" action="/auth/signup" class="row">
+        <div><input name="name" placeholder="Full name" required /></div>
+        <div><input name="email" type="email" placeholder="Email (optional)" /></div>
+        <div>
+          <select name="role" id="role">
+            <option value="STUDENT">Student</option>
+            <option value="FACULTY">Faculty</option>
+            <option value="ADMIN">Admin</option>
+          </select>
+        </div>
+        <!-- Student-only -->
+        <div id="studentIdBox"><input name="studentId" placeholder="Student ID" /></div>
+        <!-- Faculty-only -->
+        <div id="initialsBox" style="display:none"><input name="initials" placeholder="Initials (e.g., IHR)" /></div>
+        <div><input name="password" type="password" placeholder="Password (kept simple)" /></div>
+        <div style="flex:1 1 100%"><button type="submit">Create account</button></div>
+      </form>
+
+      <div class="muted" style="margin-top:12px">Already have an account? <a href="/login">Log in</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const role = document.getElementById('role');
+  const sBox = document.getElementById('studentIdBox');
+  const iBox = document.getElementById('initialsBox');
+  function toggle() {
+    const r = role.value;
+    sBox.style.display = r === 'STUDENT' ? '' : 'none';
+    iBox.style.display = r === 'FACULTY' ? '' : 'none';
+  }
+  role.addEventListener('change', toggle); toggle();
+</script>
+</body>
+</html>

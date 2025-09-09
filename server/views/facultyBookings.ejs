@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Slot Bookings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { --bg1:#0ea5e9; --bg2:#8b5cf6; --bg3:#f43f5e; --card:#0b0f1a; --muted:#9ca3af; --accent:#8b5cf6; }
+    *{ box-sizing:border-box; } body{ margin:0; font-family:system-ui,Segoe UI,Inter,Arial,sans-serif; color:#e5e7eb; }
+    .wrap{ min-height:100vh; background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3)); padding:32px; }
+    .container{ max-width:900px; margin:0 auto; }
+    .nav{ display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+    .brand{ font-weight:800; letter-spacing:.5px; }
+    .card{ background:rgba(11,15,26,.8); border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:20px; margin-bottom:16px; backdrop-filter:blur(8px); }
+    table{ width:100%; border-collapse:collapse; }
+    th, td{ padding:10px 8px; border-bottom:1px solid rgba(255,255,255,.08); text-align:left;}
+    .badge{ display:inline-block; padding:4px 8px; border-radius:999px; background:#1f2937; font-size:12px;}
+    .muted{ color:#9ca3af; }
+    a.btn, button.btn { padding:10px 12px; border-radius:8px; text-decoration:none; color:#fff; background:#8b5cf6; display:inline-block; border:none; cursor:pointer; }
+    .btn-warn{ background:#f59e0b; }
+    .btn-ghost{ background:#374151; }
+    .right{ text-align:right; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="container">
+    <div class="nav">
+      <div class="brand">BRACU <span style="color:#f0abfc">Consultation</span></div>
+      <div class="muted">Faculty &raquo; Slot bookings</div>
+    </div>
+
+    <div class="card" style="display:flex; justify-content:space-between; gap:12px; align-items:center;">
+      <div>
+        <div class="muted">Slot</div>
+        <div style="font-weight:700; font-size:18px;">
+          <%= slot.date %> • <%= slot.startTime %>–<%= slot.endTime %> — <%= slot.facultyName %> (<%= slot.initials %>)
+        </div>
+        <div class="muted">Current capacity: <%= slot.capacity %> • Status: <span class="badge"><%= slot.status %></span></div>
+      </div>
+      <div>
+        <a class="btn btn-ghost" href="/faculty/dashboard">Back</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 12px;">Bookings (<%= bookings.length %>)</h3>
+
+      <% if (bookings.length === 0) { %>
+        <div class="muted">No bookings yet.</div>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th><th>Student ID</th><th>Status</th><th>Time</th><th>Feedback</th><th class="right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% bookings.forEach(b => { %>
+              <tr>
+                <td><%= b.studentName %></td>
+                <td><%= b.studentId %></td>
+                <td><span class="badge"><%= b.status %></span></td>
+                <td><%= b.startTime %>–<%= b.endTime %></td>
+                <td>
+                  <% if (b.rating) { %>
+                    <span class="badge">★ <%= b.rating %>/5</span><br/>
+                    <span class="muted"><%= b.comment || '' %></span>
+                  <% } else { %>
+                    <span class="muted">No feedback</span>
+                  <% } %>
+                </td>
+                <td class="right">
+                  <% if (b.status === 'BOOKED') { %>
+                    <form method="post" action="/faculty/bookings/<%= b._id %>/complete" onsubmit="return confirm('Mark this booking as completed?')">
+                      <button class="btn btn-warn" type="submit">Mark Done</button>
+                    </form>
+                  <% } else { %>
+                    <button class="btn btn-ghost" disabled>Completed</button>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </div>
+</div>
+</body>
+</html>
