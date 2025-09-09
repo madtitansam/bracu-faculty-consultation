@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BRACU Consultation System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { --bg1:#0ea5e9; --bg2:#8b5cf6; --bg3:#f43f5e; --card:#0b0f1a; --muted:#9ca3af; --accent:#8b5cf6; }
+    *{ box-sizing:border-box; }
+    body{ margin:0; font-family:system-ui,Segoe UI,Inter,Arial,sans-serif; color:#e5e7eb; }
+    .wrap{ min-height:100vh; display:flex; justify-content:center; align-items:center;
+           background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3)); padding:32px; }
+    .card{ background:rgba(11,15,26,.85); border:1px solid rgba(255,255,255,.1); border-radius:16px;
+           padding:40px; text-align:center; max-width:500px; width:100%; }
+    h1{ margin:0 0 16px; font-size:28px; font-weight:800; }
+    p{ margin:0 0 24px; font-size:16px; color:var(--muted); }
+    a.btn{ display:block; padding:14px 18px; margin:12px 0; border-radius:8px;
+           text-decoration:none; font-weight:600; }
+    .btn-primary{ background:var(--accent); color:#fff; }
+    .btn-secondary{ background:#0f172a; color:#e5e7eb; border:1px solid rgba(255,255,255,.2); }
+    .btn-primary:hover, .btn-secondary:hover{ filter:brightness(.95); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>BRACU Consultation Booking</h1>
+    <p>Welcome! Please sign up or log in to continue.</p>
+    <a class="btn btn-primary" href="/signup">Sign Up</a>
+    <a class="btn btn-secondary" href="/login">Login</a>
+  </div>
+</div>
+</body>
+</html>
